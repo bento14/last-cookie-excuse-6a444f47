@@ -35,6 +35,9 @@ def gate_failures(text):
         )
     if "\n" in text or "\r" in text:
         failures.append("entry must be exactly one line")
+    lowered = text.lower()
+    if "http" in lowered or "www." in lowered:
+        failures.append("entry must carry no links (judge criterion 5)")
     try:
         text.encode("utf-8")
     except UnicodeEncodeError:
